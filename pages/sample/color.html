@@ -8,12 +8,16 @@ permalink: "visual-design/color.html"
 <div class="row">
   <div class="col-lg-4 col-xl-3 pb-lg-5" role="complementary">
     <!-- Side navigation -->
-    <details class="side-navigation-toggle" aria-label="Toggle side navigation">
+    <details
+      class="side-navigation-toggle"
+      aria-label="Toggle side navigation"
+      aria-expanded="false"
+      aria-controls="side-nav-content">
       <summary>
         <span class="container d-block">Visual design</span>
       </summary>
     </details>
-    <div class="container">
+    <div class="container px-0" id="side-nav-content">
       <nav aria-labelledby="color-themes-list" class="side-navigation sticky-6">
         <ul class="list-navigation">
           <li>
@@ -107,7 +111,7 @@ permalink: "visual-design/color.html"
       <div class="col-md-2 col-6 m-t-md">
         <div class="text-center p-t-3">
           <div
-            class="bg-white rounded-50x palette-disc m-x-a brd-solid-1 brd-gray-200 mx-auto"></div>
+            class="bg-white rounded-50x palette-disc m-x-a brd-solid-1 brd-color-default mx-auto"></div>
           <p class="font-size-sm m-t-sm">
             .color-white<br />.bg-white<br />#ffffff
           </p>
