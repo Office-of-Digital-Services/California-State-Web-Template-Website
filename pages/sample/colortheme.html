@@ -466,7 +466,7 @@ nocanonical: true
 
   var queryString = window.location.search.split('?')[1];
 
-  if (!queryString || !themeData[queryString]) {
+  if (!queryString || !Object.prototype.hasOwnProperty.call(themeData, queryString)) {
    queryString = "delta"; // set a default theme
 
    if (window.history.replaceState) {
@@ -475,11 +475,10 @@ nocanonical: true
    }
   }
 
-  // modify existing color theme stylesheet link
-  var existingLink = document.querySelector("link[href*='colortheme']");
-  if (existingLink) {
-   existingLink.href = "/state-template/css/colortheme-" + queryString + ".css";
-  }
+  // Preview the selected theme regardless of the system color scheme.
+  var existingLink = document.getElementById("site-color-theme");
+  existingLink.href = "/state-template/css/colortheme-" + queryString + ".css";
+  existingLink.media = "all";
 
   // Add canonical link for SEQ
   document.head.appendChild(Object.assign(document.createElement('link'),{href:"https://template.webstandards.ca.gov"+location.pathname+location.search,rel:"canonical"}));
